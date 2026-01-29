@@ -1,0 +1,434 @@
+{
+  "name": "Quy trình tạo kế hoạch bài dạy và bài tập đồng bộ hóa",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1ZPnqtlMmkX8pBcTUAEt6ZcVHu6zipthNlvLzp9D7Pco",
+          "mode": "list",
+          "cachedResultName": "Kế hoạch bài dạy (Câu trả lời)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZPnqtlMmkX8pBcTUAEt6ZcVHu6zipthNlvLzp9D7Pco/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 182872371,
+          "mode": "list",
+          "cachedResultName": "Câu trả lời biểu mẫu 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZPnqtlMmkX8pBcTUAEt6ZcVHu6zipthNlvLzp9D7Pco/edit#gid=182872371"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2368,
+        -704
+      ],
+      "id": "ead49237-f7f3-4195-9151-1e23a35fcd90",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "vwvjG7Sv3vpxTRkN",
+          "name": "Google Sheets Trigger account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1856,
+        -480
+      ],
+      "id": "ab589ee4-a711-4f83-871e-84e64677a38b",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "n7ZyDlgI0RyhHCTG",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.content }}",
+        "options": {
+          "systemMessage": " Với vai trò Giáo viên THPT hãy làm theo các bước sau :\nTruy cập vào Google Sheet và đọc link tài liệu trong đó. Dựa theo tài liệu hãy soạn kế hoạch bài dạy lớp 10  ( theo thể thức kế hoạch dạy) về bài học Mệnh đề, trong 45p dành cho học sinh, theo định hướng phát triển năng lực của chương trình GDPT 2018. Văn phong khúc chiết, mạch lạc . Phong cách dạy gần gũi, dễ hiểu, vui vẻ\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1856,
+        -704
+      ],
+      "id": "a96084ca-8584-4dd5-b134-9c37c303aa9d",
+      "name": "Tạo nội dung chính"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2320,
+        -80
+      ],
+      "id": "937fa22b-e177-406d-9cdb-3246607e598b",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "n7ZyDlgI0RyhHCTG",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "={{ $json.LinkDOC }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -2128,
+        -704
+      ],
+      "id": "dfd8fe33-c463-4069-b5f5-9461c28dc16f",
+      "name": "Đọc tài liệu",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "rBbiDXrj2JN59VLV",
+          "name": "Google Docs account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1456,
+        -480
+      ],
+      "id": "3cc830f0-927f-4c9d-8236-46e08828502b",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "n7ZyDlgI0RyhHCTG",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1872,
+        -96
+      ],
+      "id": "977bd711-6806-467b-b1ca-312baa67eefb",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "n7ZyDlgI0RyhHCTG",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=Bạn là Giáo viên THPT có 10 năm kinh nghiệm, hãy định dạng nội dung  sau thành kế hoạch bài dạy hoàn chỉnh để  xuất ra Google Drive :\nThông tin tổng quan :\nThông tin bài:\n- Lớp:{{ $('Google Sheets Trigger').item.json['Lớp'] }}\n- Môn: {{ $('Google Sheets Trigger').item.json['Môn học'] }}\n- Chủ đề:{{ $('Google Sheets Trigger').item.json['Chủ đề '] }}\n- Thời gian: 45p\nNội dung bai:\nYêu cầu trình bày:\n1) Đầu trang:\n- In hoa tên đề\n- Canh giữa\n2) Nội dung:\nYêu cầu bài dạy cần có :\n- Các nội dung trọng tâm \n- Mục tiêu , hoạt động khởi động, hoạt động nhóm\n- Câu hỏi tư duy, bài tập luyện tập.\n- Đánh giá\n3) Định dạng:\n- Phù hợp in giấy A4\n- Không dùng markdown\n- Không dùng ký hiệu đặc biệt"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1456,
+        -704
+      ],
+      "id": "e3d7c955-d5c4-4a2b-8723-ccca636536e0",
+      "name": "Tạo bài dạy hoàn chỉnh"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "Hãy đóng vai là một trợ lý giảng dạy, khi nhận được bài kế hoạch dạy học, hãy lấy thông tin và lập bài tập đồng bộ hóa theo 3 mức học trung bình - khá - giỏi :\nMức 1 ( nhận biết- thông hiểu ) :\n- Gồm có trắc nghiệm 2 câu + tự luận ngắn 1 câu\nMức 2 ( Thông hiểu - vận dụng )\n- Gồm có trắc nghiệm 1 câu + tự luận về viết phủ định 2 câu\nMức 3 ( Vận dụng cao- tư duy logic )\n- Trắc nghiệm nâng cao 1 câu  + tự luận phủ định nâng cao 1 câu + tự luận là xử lý tình huống mở rộng 1 câu \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2320,
+        -320
+      ],
+      "id": "85c8bf10-2bfe-4cc7-9b87-3eb567fe28a9",
+      "name": "Lập dàn ý nội dung bài tập"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=Bạn là giáo viên Toán phổ thông. Hãy định dạng nội dung sau thành Bộ bài tập đồng bộ hóa hoàn chỉnh để xuất ra Google Drive: Thông tin : \n- Lớp: {{ $('Google Sheets Trigger').item.json['Lớp'] }}\n - Môn:{{ $('Google Sheets Trigger').item.json['Môn học'] }} \n- Chủ đề:{{ $('Google Sheets Trigger').item.json['Chủ đề '] }}\n - Thời gian:45p \nNội dung đề: {{noidung_de}} \n{{noidung_de}}\nYêu cầu trình bày:\n1)Đầu trang:\n- In hoa tên đề\n- Canh giữa\n- Có dòng ghi thời gian làm bài\n- Có dòng Họ tên – Lớp\n2)Nội dung: Chia rõ các Mức 1 : Nhận biết- thông hiểu\n- Mức 2 : Thông hiểu và vận dụng \n- Mức 3 : Vận dung cao - Tư duy logic \n- Mỗi câu xuống dòng rõ ràng\n3)Định dạng: \n- Phù hợp in giấy A4\n- Loại bỏ hoàn toàn các ký hiệu markdown như ##, ###, **, *, -, •\n- Chuyển toàn bộ nội dung thành văn bản thuần\n- Giữ nguyên nội dung câu hỏi, chỉ làm sạch định dạng ”"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1872,
+        -320
+      ],
+      "id": "2001705d-f4be-4fa1-a0ae-97205256b75b",
+      "name": "Viết bài tập đồng bộ hóa hoàn chỉnh"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.output }}",
+        "name": "Bài tập đồng bộ hóa",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1456,
+        -320
+      ],
+      "id": "4146e330-6c5f-4f74-ab89-864726f47b65",
+      "name": "Lưu file bài tập",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "nwI5inxltOJcoEaA",
+          "name": "Google Drive account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.output }}",
+        "name": "Kế hoạch bài dạy",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -976,
+        -704
+      ],
+      "id": "0479439a-29cb-44d9-b74f-387e7eef2f76",
+      "name": "Lưu file bài giảng",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "nwI5inxltOJcoEaA",
+          "name": "Google Drive account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Đọc tài liệu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Tạo nội dung chính",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tạo nội dung chính": {
+      "main": [
+        [
+          {
+            "node": "Tạo bài dạy hoàn chỉnh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lập dàn ý nội dung bài tập",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc tài liệu": {
+      "main": [
+        [
+          {
+            "node": "Tạo nội dung chính",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Tạo bài dạy hoàn chỉnh",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Viết bài tập đồng bộ hóa hoàn chỉnh",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tạo bài dạy hoàn chỉnh": {
+      "main": [
+        [
+          {
+            "node": "Lưu file bài giảng",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lập dàn ý nội dung bài tập",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lập dàn ý nội dung bài tập": {
+      "main": [
+        [
+          {
+            "node": "Viết bài tập đồng bộ hóa hoàn chỉnh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Viết bài tập đồng bộ hóa hoàn chỉnh": {
+      "main": [
+        [
+          {
+            "node": "Lưu file bài tập",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "31055ac3-4213-424f-be44-5597260e7a82",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ea02deae2ef296e15941600f695213eaabc46a23691985a997bba8a9f9346a91"
+  },
+  "id": "--HBLpfJU5YaGsoeDDSHB",
+  "tags": []
+}
